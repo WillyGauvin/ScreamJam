@@ -129,18 +129,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""LeftHandPull"",
+                    ""name"": ""Jump"",
                     ""type"": ""Button"",
-                    ""id"": ""9325007d-9665-46c0-bf58-d5e3a8906f71"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""RightHandPull"",
-                    ""type"": ""Button"",
-                    ""id"": ""b16d4bf9-c3e3-457f-aa96-9827af35929c"",
+                    ""id"": ""e956b471-2c0d-470f-8b4c-2856dcdb7de6"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -337,23 +328,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""f906412e-b785-468f-87fa-ee858362f159"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""id"": ""f2fc4580-fb64-4cce-b1f7-6b33825d5bc0"",
+                    ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""LeftHandPull"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""ab47a382-9cf4-4820-9818-b91f8653daca"",
-                    ""path"": ""<Keyboard>/e"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""RightHandPull"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -945,8 +925,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         m_Player_Look = m_Player.FindAction("Look", throwIfNotFound: true);
         m_Player_LeftHandGrab = m_Player.FindAction("LeftHandGrab", throwIfNotFound: true);
         m_Player_RightHandGrab = m_Player.FindAction("RightHandGrab", throwIfNotFound: true);
-        m_Player_LeftHandPull = m_Player.FindAction("LeftHandPull", throwIfNotFound: true);
-        m_Player_RightHandPull = m_Player.FindAction("RightHandPull", throwIfNotFound: true);
+        m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1044,8 +1023,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Look;
     private readonly InputAction m_Player_LeftHandGrab;
     private readonly InputAction m_Player_RightHandGrab;
-    private readonly InputAction m_Player_LeftHandPull;
-    private readonly InputAction m_Player_RightHandPull;
+    private readonly InputAction m_Player_Jump;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1074,13 +1052,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @RightHandGrab => m_Wrapper.m_Player_RightHandGrab;
         /// <summary>
-        /// Provides access to the underlying input action "Player/LeftHandPull".
+        /// Provides access to the underlying input action "Player/Jump".
         /// </summary>
-        public InputAction @LeftHandPull => m_Wrapper.m_Player_LeftHandPull;
-        /// <summary>
-        /// Provides access to the underlying input action "Player/RightHandPull".
-        /// </summary>
-        public InputAction @RightHandPull => m_Wrapper.m_Player_RightHandPull;
+        public InputAction @Jump => m_Wrapper.m_Player_Jump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1119,12 +1093,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @RightHandGrab.started += instance.OnRightHandGrab;
             @RightHandGrab.performed += instance.OnRightHandGrab;
             @RightHandGrab.canceled += instance.OnRightHandGrab;
-            @LeftHandPull.started += instance.OnLeftHandPull;
-            @LeftHandPull.performed += instance.OnLeftHandPull;
-            @LeftHandPull.canceled += instance.OnLeftHandPull;
-            @RightHandPull.started += instance.OnRightHandPull;
-            @RightHandPull.performed += instance.OnRightHandPull;
-            @RightHandPull.canceled += instance.OnRightHandPull;
+            @Jump.started += instance.OnJump;
+            @Jump.performed += instance.OnJump;
+            @Jump.canceled += instance.OnJump;
         }
 
         /// <summary>
@@ -1148,12 +1119,9 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
             @RightHandGrab.started -= instance.OnRightHandGrab;
             @RightHandGrab.performed -= instance.OnRightHandGrab;
             @RightHandGrab.canceled -= instance.OnRightHandGrab;
-            @LeftHandPull.started -= instance.OnLeftHandPull;
-            @LeftHandPull.performed -= instance.OnLeftHandPull;
-            @LeftHandPull.canceled -= instance.OnLeftHandPull;
-            @RightHandPull.started -= instance.OnRightHandPull;
-            @RightHandPull.performed -= instance.OnRightHandPull;
-            @RightHandPull.canceled -= instance.OnRightHandPull;
+            @Jump.started -= instance.OnJump;
+            @Jump.performed -= instance.OnJump;
+            @Jump.canceled -= instance.OnJump;
         }
 
         /// <summary>
@@ -1483,19 +1451,12 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRightHandGrab(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "LeftHandPull" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnLeftHandPull(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "RightHandPull" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnRightHandPull(InputAction.CallbackContext context);
+        void OnJump(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

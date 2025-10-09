@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(-100)]
 public class PlayerController : MonoBehaviour
 {
+    [HideInInspector] public Rigidbody playerRigidBody;
     public static PlayerController Instance { get; private set; }
 
     private PlayerControls controls;
@@ -14,8 +15,8 @@ public class PlayerController : MonoBehaviour
     public event Action OnRightHandClose;
     public event Action OnRightHandOpen;
 
-    public event Action<bool> OnLeftHandPull;
-    public event Action<bool> OnRightHandPull;
+    public event Action OnJumpCharge; // Look into adding a processor to this input so no missinputs are done!
+    public event Action OnJumpRelease;
 
     private void Awake()
     {
@@ -30,6 +31,7 @@ public class PlayerController : MonoBehaviour
         }
 
         controls = new PlayerControls(); // Instantiate the Input Actions
+        playerRigidBody = GetComponent<Rigidbody>();
     }
 
     private void OnEnable()
@@ -43,11 +45,8 @@ public class PlayerController : MonoBehaviour
         controls.Player.RightHandGrab.started += RightHandStarted;
         controls.Player.RightHandGrab.canceled += RightHandCanceled;
 
-        controls.Player.LeftHandPull.started += ctx => LeftHandPull(true);
-        controls.Player.LeftHandPull.canceled += ctx => LeftHandPull(false);
-
-        controls.Player.RightHandPull.started += ctx => RightHandPull(true);
-        controls.Player.RightHandPull.canceled += ctx => RightHandPull(false);
+        controls.Player.Jump.started += JumpCharge;
+        controls.Player.Jump.canceled += JumpRelease;
 
     }
 
@@ -67,11 +66,8 @@ public class PlayerController : MonoBehaviour
         controls.Player.RightHandGrab.started -= RightHandStarted;
         controls.Player.RightHandGrab.canceled -= RightHandCanceled;
 
-        controls.Player.LeftHandPull.started -= ctx => LeftHandPull(true);
-        controls.Player.LeftHandPull.canceled -= ctx => LeftHandPull(false);
-
-        controls.Player.RightHandPull.started -= ctx => RightHandPull(true);
-        controls.Player.RightHandPull.canceled -= ctx => RightHandPull(false);
+        controls.Player.Jump.started -= JumpCharge;
+        controls.Player.Jump.canceled -= JumpRelease;
 
         controls.Player.Disable();
     }
@@ -83,7 +79,7 @@ public class PlayerController : MonoBehaviour
     private void RightHandStarted(InputAction.CallbackContext ctx) => OnRightHandClose?.Invoke();
     private void RightHandCanceled(InputAction.CallbackContext ctx) => OnRightHandOpen?.Invoke();
 
+    private void JumpCharge(InputAction.CallbackContext ctx) => OnJumpCharge?.Invoke();
+    private void JumpRelease(InputAction.CallbackContext ctx) => OnJumpRelease?.Invoke();
 
-    private void LeftHandPull(bool shouldPull) => OnLeftHandPull?.Invoke(shouldPull);
-    private void RightHandPull(bool shouldPull) => OnRightHandPull?.Invoke(shouldPull);
 }

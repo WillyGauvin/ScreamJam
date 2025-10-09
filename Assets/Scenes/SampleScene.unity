@@ -307,10 +307,13 @@ GameObject:
   m_Component:
   - component: {fileID: 90890515}
   - component: {fileID: 90890519}
-  - component: {fileID: 90890521}
-  - component: {fileID: 90890522}
-  - component: {fileID: 90890524}
+  - component: {fileID: 90890527}
+  - component: {fileID: 90890526}
+  - component: {fileID: 90890525}
   - component: {fileID: 90890523}
+  - component: {fileID: 90890524}
+  - component: {fileID: 90890522}
+  - component: {fileID: 90890528}
   m_Layer: 7
   m_Name: RightHand
   m_TagString: Untagged
@@ -347,31 +350,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandController
   hand: 2
-  interactionMask:
-    serializedVersion: 2
-    m_Bits: 64
-  releasedTransform: {fileID: 685598735}
-  playerBody: {fileID: 1595041204}
-  pullForce: 15
-  damper: 5
---- !u!1818360609 &90890521
-RotationConstraint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 90890514}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Weight: 1
-  m_RotationAtRest: {x: 0, y: 0, z: 0}
-  m_RotationOffset: {x: 0, y: 0, z: 0}
-  m_AffectRotationX: 1
-  m_AffectRotationY: 1
-  m_AffectRotationZ: 1
-  m_Active: 1
-  m_IsLocked: 0
-  m_Sources: []
 --- !u!114 &90890522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -418,6 +396,60 @@ MonoBehaviour:
   handRectTransform: {fileID: 1742265377}
   hand: {fileID: 154228792}
   fillhand: {fileID: 1413238159}
+--- !u!114 &90890525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90890514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db4d527894a26a84a88fc7a685707bc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandJointComponent
+--- !u!114 &90890526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90890514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64fbd09384698e2419e026df294c9f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandGrabComponent
+--- !u!114 &90890527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90890514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5709936d073c38c44ae500fefcbaf72a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandTargeting
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 64
+  armLength: 2
+  releasedTransform: {fileID: 685598735}
+--- !u!114 &90890528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90890514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e84639157683684bb656c67184e9def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PullComponent
+  pullSpeed: 15
 --- !u!4 &119243492 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 183540513780851929, guid: d3bad0df634c85d4087e1455a13270d3, type: 3}
@@ -2262,9 +2294,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1053777447}
   - component: {fileID: 1053777451}
-  - component: {fileID: 1053777453}
+  - component: {fileID: 1053777458}
+  - component: {fileID: 1053777457}
+  - component: {fileID: 1053777456}
   - component: {fileID: 1053777455}
   - component: {fileID: 1053777454}
+  - component: {fileID: 1053777453}
+  - component: {fileID: 1053777459}
   m_Layer: 7
   m_Name: LeftHand
   m_TagString: Untagged
@@ -2301,13 +2337,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HandController
   hand: 1
-  interactionMask:
-    serializedVersion: 2
-    m_Bits: 64
-  releasedTransform: {fileID: 2045204372}
-  playerBody: {fileID: 1595041204}
-  pullForce: 15
-  damper: 5
 --- !u!114 &1053777453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2354,6 +2383,60 @@ MonoBehaviour:
   regenRate: 33
   regenWaitTime: 1
   staminaDecayRate: 20
+--- !u!114 &1053777456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053777446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db4d527894a26a84a88fc7a685707bc4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandJointComponent
+--- !u!114 &1053777457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053777446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64fbd09384698e2419e026df294c9f0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandGrabComponent
+--- !u!114 &1053777458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053777446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5709936d073c38c44ae500fefcbaf72a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HandTargeting
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 64
+  armLength: 2
+  releasedTransform: {fileID: 2045204372}
+--- !u!114 &1053777459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1053777446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e84639157683684bb656c67184e9def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PullComponent
+  pullSpeed: 15
 --- !u!1 &1086996814
 GameObject:
   m_ObjectHideFlags: 0
@@ -3394,7 +3477,7 @@ GameObject:
   - component: {fileID: 1595041201}
   - component: {fileID: 1595041204}
   - component: {fileID: 1595041208}
-  - component: {fileID: 1595041207}
+  - component: {fileID: 1595041209}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -3445,21 +3528,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
---- !u!114 &1595041207
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1595041200}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f712b2c878f8ac4aa00aedd9398cac8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClimbManager
-  pullSpeed: 15
-  maxVelocity: 0
-  gravityForce: 0
 --- !u!114 &1595041208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3472,6 +3540,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9865ac93db27c1945ac343bf51a73b82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  playerRigidBody: {fileID: 0}
+--- !u!114 &1595041209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595041200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 236cffcbc4214d9439afd63730cb22b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JumpComponent
+  leftHand: {fileID: 1053777451}
+  rightHand: {fileID: 90890519}
+  maxForce: 50
+  chargeRate: 10
 --- !u!1001 &1645359678
 PrefabInstance:
   m_ObjectHideFlags: 0

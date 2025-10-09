@@ -43,18 +43,9 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "LeftHandPull",
+                    "name": "Jump",
                     "type": "Button",
-                    "id": "9325007d-9665-46c0-bf58-d5e3a8906f71",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
-                    "name": "RightHandPull",
-                    "type": "Button",
-                    "id": "b16d4bf9-c3e3-457f-aa96-9827af35929c",
+                    "id": "e956b471-2c0d-470f-8b4c-2856dcdb7de6",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -251,23 +242,12 @@
                 },
                 {
                     "name": "",
-                    "id": "f906412e-b785-468f-87fa-ee858362f159",
-                    "path": "<Keyboard>/q",
+                    "id": "f2fc4580-fb64-4cce-b1f7-6b33825d5bc0",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "LeftHandPull",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "ab47a382-9cf4-4820-9818-b91f8653daca",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "RightHandPull",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

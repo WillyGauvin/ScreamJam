@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class HandUI : MonoBehaviour
 {
     private StaminaComponent staminaComp;
-    private HandController handController;
+    private HandGrabComponent handGrabComp;
 
     [SerializeField] Sprite handOpen, handClosed;
 
@@ -21,18 +21,18 @@ public class HandUI : MonoBehaviour
     private void Awake()
     {
         staminaComp = GetComponent<StaminaComponent>();
-        handController = GetComponent<HandController>();
+        handGrabComp = GetComponent<HandGrabComponent>();
     }
     private void OnEnable()
     {
-        handController.BeganHold += SetImageToClosed;
-        handController.ReleasedHold += SetImageToOpen;
+        handGrabComp.BeganHold += SetImageToClosed;
+        handGrabComp.ReleasedHold += SetImageToOpen;
     }
 
     private void OnDisable()
     {
-        handController.BeganHold -= SetImageToClosed;
-        handController.ReleasedHold -= SetImageToOpen;
+        handGrabComp.BeganHold -= SetImageToClosed;
+        handGrabComp.ReleasedHold -= SetImageToOpen;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -51,7 +51,7 @@ public class HandUI : MonoBehaviour
         fillhand.fillAmount = fillAmount;
         //Some other logic for when we are getting close to running out
 
-        if (fillAmount > 0.5f && handController.HasHold())
+        if (fillAmount > 0.5f && handGrabComp.HasHold())
         {
             if (!shakeTween.IsActive())
             {
