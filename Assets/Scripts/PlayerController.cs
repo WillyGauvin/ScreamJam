@@ -15,8 +15,7 @@ public class PlayerController : MonoBehaviour
     public event Action OnRightHandClose;
     public event Action OnRightHandOpen;
 
-    public event Action OnJumpCharge; // Look into adding a processor to this input so no missinputs are done!
-    public event Action OnJumpRelease;
+    public event Action OnJump;
 
     private void Awake()
     {
@@ -45,8 +44,7 @@ public class PlayerController : MonoBehaviour
         controls.Player.RightHandGrab.started += RightHandStarted;
         controls.Player.RightHandGrab.canceled += RightHandCanceled;
 
-        controls.Player.Jump.started += JumpCharge;
-        controls.Player.Jump.canceled += JumpRelease;
+        controls.Player.Jump.started += Jump;
 
     }
 
@@ -66,8 +64,7 @@ public class PlayerController : MonoBehaviour
         controls.Player.RightHandGrab.started -= RightHandStarted;
         controls.Player.RightHandGrab.canceled -= RightHandCanceled;
 
-        controls.Player.Jump.started -= JumpCharge;
-        controls.Player.Jump.canceled -= JumpRelease;
+        controls.Player.Jump.started -= Jump;
 
         controls.Player.Disable();
     }
@@ -79,7 +76,6 @@ public class PlayerController : MonoBehaviour
     private void RightHandStarted(InputAction.CallbackContext ctx) => OnRightHandClose?.Invoke();
     private void RightHandCanceled(InputAction.CallbackContext ctx) => OnRightHandOpen?.Invoke();
 
-    private void JumpCharge(InputAction.CallbackContext ctx) => OnJumpCharge?.Invoke();
-    private void JumpRelease(InputAction.CallbackContext ctx) => OnJumpRelease?.Invoke();
+    private void Jump(InputAction.CallbackContext ctx) => OnJump?.Invoke();
 
 }

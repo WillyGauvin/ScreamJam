@@ -6,50 +6,40 @@ public class JumpComponent : MonoBehaviour
 {
     [SerializeField] HandController leftHand, rightHand;
 
-    [SerializeField] float maxForce;
-    [SerializeField] float chargeRate;
+    [SerializeField] public float singleHandJumpForce;
 
     private float force = 0.0f;
     private Vector3 jumpDirection = Vector3.zero;
-
-    private bool isCharging = false;
 
     private Rigidbody rb;
 
     private void OnEnable()
     {
-        PlayerController.Instance.OnJumpCharge += BeginChargeJump;
-        PlayerController.Instance.OnJumpRelease += ReleaseJump;
+        PlayerController.Instance.OnJump += Jump;
     }
 
     private void OnDisable()
     {
-        PlayerController.Instance.OnJumpCharge -= BeginChargeJump;
-        PlayerController.Instance.OnJumpRelease -= ReleaseJump;
+        PlayerController.Instance.OnJump -= Jump;
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Reset();
-    }
 
-    void BeginChargeJump()
+    void Jump()
     {
-        if (!isCharging)
-            StartCoroutine(ChargeJump());
-    }
-
-    void ReleaseJump()
-    {
-        StopAllCoroutines();
-
         if (leftHand.HasHold() || rightHand.HasHold())
         {
+            //More hands holding onto something = more jump force
+            float multiplier = 0.0f;
+
+            multiplier += leftHand.HasHold() ? 1 : 0;
+            multiplier += rightHand.HasHold() ? 1 : 0;
+
+            force = singleHandJumpForce * multiplier;
+
             leftHand.Release();
             rightHand.Release();
 
@@ -58,24 +48,5 @@ public class JumpComponent : MonoBehaviour
             rb.AddForce(jumpDirection * force, ForceMode.Impulse);
 
         }
-        Reset();
-    }
-
-    IEnumerator ChargeJump()
-    {
-        isCharging = true;
-        while (force < maxForce)
-        {
-            force = Mathf.Min(force + chargeRate * Time.deltaTime, maxForce);
-            yield return null;
-        }
-        
-        isCharging = false;
-    }
-
-    private void Reset()
-    {
-        force = 0.0f;
-        isCharging = false;
     }
 }
