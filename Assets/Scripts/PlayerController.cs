@@ -10,6 +10,8 @@ public class PlayerController : MonoBehaviour
 
     private PlayerControls controls;
 
+    public Vector2 moveInput;
+
     public event Action OnLeftHandClose;
     public event Action OnLeftHandOpen;
     public event Action OnRightHandClose;
@@ -38,6 +40,9 @@ public class PlayerController : MonoBehaviour
         controls.Player.Enable(); // enable the action map
 
         // Subscribe with named methods
+        controls.Player.Move.performed += OnMove;
+        controls.Player.Move.canceled += OnMove;
+
         controls.Player.LeftHandGrab.started += LeftHandStarted;
         controls.Player.LeftHandGrab.canceled += LeftHandCanceled;
 
@@ -58,6 +63,9 @@ public class PlayerController : MonoBehaviour
     private void OnDisable()
     {
         // Unsubscribe
+        controls.Player.Move.performed -= OnMove;
+        controls.Player.Move.canceled -= OnMove;
+
         controls.Player.LeftHandGrab.started -= LeftHandStarted;
         controls.Player.LeftHandGrab.canceled -= LeftHandCanceled;
 
@@ -77,5 +85,7 @@ public class PlayerController : MonoBehaviour
     private void RightHandCanceled(InputAction.CallbackContext ctx) => OnRightHandOpen?.Invoke();
 
     private void Jump(InputAction.CallbackContext ctx) => OnJump?.Invoke();
+
+    private void OnMove(InputAction.CallbackContext ctx) => moveInput = ctx.ReadValue<Vector2>();
 
 }

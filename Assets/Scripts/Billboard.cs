@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class Billboard : MonoBehaviour
 {
-    private void LateUpdate()
+    void OnRenderObject()
     {
-        transform.LookAt(Camera.main.transform.position, Vector3.up);
+        if (Camera.main == null) return;
+
+        Transform cam = Camera.main.transform;
+        transform.rotation = Quaternion.LookRotation(-cam.forward, cam.up);
     }
 
 }
