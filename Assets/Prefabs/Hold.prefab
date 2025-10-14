@@ -126,4 +126,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Grabbable
   canBreak: 0
   isBroken: 0
-  highlighedMat: {fileID: 2100000, guid: 51dd061d185fb894e8f3e1fbc8a18b30, type: 2}
+  highlightedColor: {r: 1, g: 0, b: 0, a: 1}

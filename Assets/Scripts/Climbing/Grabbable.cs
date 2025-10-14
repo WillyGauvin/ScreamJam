@@ -8,26 +8,29 @@ public class Grabbable : MonoBehaviour, IInteractable
 
     public bool isGrabbed { get; private set; }
 
-    [SerializeField] Material highlighedMat;
+    [SerializeField] Color highlightedColor;
+    private Color regularColor;
 
-    private Material regularMat;
+    private Outline outline;
+
 
     private MeshRenderer meshRenderer;
 
     private void Start()
     {
         meshRenderer = GetComponent<MeshRenderer>();
-        regularMat = meshRenderer.material;
+        outline = GetComponent<Outline>();
+        regularColor = outline.OutlineColor;
+        outline.enabled = false;
     }
     public void LookAt()
     {
-        meshRenderer.material = highlighedMat;
+        outline.OutlineColor = highlightedColor;
     }
 
     public void LookAway()
     {
-        meshRenderer.material = regularMat;
-
+        outline.OutlineColor = regularColor;
     }
 
     public bool Interact()
@@ -57,5 +60,11 @@ public class Grabbable : MonoBehaviour, IInteractable
     public void Release()
     {
         isGrabbed = false;
+    }
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.color = highlightedColor;
+        Gizmos.DrawWireSphere(transform.position, 0.5f);
     }
 }

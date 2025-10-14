@@ -43,10 +43,7 @@ public class JumpComponent : MonoBehaviour
             leftHand.Release();
             rightHand.Release();
 
-            jumpDirection = Camera.main.transform.forward;
-
-            rb.AddForce(jumpDirection * force, ForceMode.Impulse);
-
+            rb.AddForce(Vector3.up * force, ForceMode.Impulse);
         }
     }
 }

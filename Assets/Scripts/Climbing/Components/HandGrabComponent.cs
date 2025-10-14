@@ -15,6 +15,7 @@ public class HandGrabComponent : MonoBehaviour
     public event Action BeganHold;
     public event Action ReleasedHold;
 
+    private bool isHolding = false;
     void Awake()
     {
         controller = GetComponent<HandController>();
@@ -24,27 +25,48 @@ public class HandGrabComponent : MonoBehaviour
 
     private void OnEnable()
     {
-        controller.OnClose += TryHold;
-        controller.OnOpen += Release;
+        controller.OnClose += StartHold;
+        controller.OnOpen += EndHold;
     }
 
     private void OnDisable()
     {
-        controller.OnClose -= TryHold;
-        controller.OnOpen -= Release;
+        controller.OnClose -= StartHold;
+        controller.OnOpen -= EndHold;
+    }
+
+    private void Update()
+    {
+        if (isHolding)
+        {
+            TryHold();
+        }
+    }
+
+    public void StartHold()
+    {
+        isHolding = true;
     }
 
     public void TryHold()
     {
-        if (targeting.CurrentHighlighted != null)
+        if (targeting.CurrentHighlighted != null && CurrentHold == null)
         {
             if (targeting.CurrentHighlighted.Interact())
             {
                 CurrentHold = targeting.CurrentHighlighted;
-                joint.AttachTo(CurrentHold.transform.position, targeting.armLength);
+                joint.AttachTo(CurrentHold.transform.position);
                 BeganHold?.Invoke();
+
+                targeting.SnapToHold(CurrentHold.transform);
             }
         }
+    }
+
+    public void EndHold()
+    {
+        isHolding = false;
+        Release();
     }
 
     public void Release()
@@ -56,6 +78,8 @@ public class HandGrabComponent : MonoBehaviour
 
         joint.Detach();
         ReleasedHold?.Invoke();
+
+        targeting.SnapToPlayer();
     }
 
     public bool HasHold() => CurrentHold != null;

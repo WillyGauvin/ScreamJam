@@ -47,7 +47,7 @@ public class HandTargeting : MonoBehaviour
 
                 CurrentHighlighted = newHighligthedHold;
 
-                SnapToHold();
+                SnapToHold(CurrentHighlighted.transform);
             }
         }
         else
@@ -62,16 +62,16 @@ public class HandTargeting : MonoBehaviour
         }
     }
 
-    private void SnapToPlayer()
+    public void SnapToPlayer()
     {
         transform.parent = releasedTransform;
         transform.localPosition = Vector3.zero;
     }
     
-    private void SnapToHold()
+    public void SnapToHold(Transform hold)
     {
         transform.parent = null;
-        transform.position = CurrentHighlighted.transform.position;
+        transform.position = hold.position;
     }
 
 }

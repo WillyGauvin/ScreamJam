@@ -9,10 +9,10 @@ public class HandUI : MonoBehaviour
     private StaminaComponent staminaComp;
     private HandGrabComponent handGrabComp;
 
-    [SerializeField] Sprite handOpen, handClosed;
+    private SpriteRenderer spriteRenderer;
+    private Material mat;
 
-    [SerializeField] RectTransform handRectTransform;
-    [SerializeField] Image hand, fillhand;
+    [SerializeField] Sprite handOpen, handClosed;
 
     private float fillAmount = 0.0f;
 
@@ -22,6 +22,9 @@ public class HandUI : MonoBehaviour
     {
         staminaComp = GetComponent<StaminaComponent>();
         handGrabComp = GetComponent<HandGrabComponent>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+
+        mat = spriteRenderer.material;
     }
     private void OnEnable()
     {
@@ -38,24 +41,19 @@ public class HandUI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        fillhand.fillAmount = 0.0f;
-        fillhand.sprite = handOpen;
-        hand.sprite = handOpen;
     }
 
     // Update is called once per frame
     void Update()
     {
-        fillAmount = 1 - (staminaComp.stamina / staminaComp.maxStamina);
-
-        fillhand.fillAmount = fillAmount;
-        //Some other logic for when we are getting close to running out
+        SetFill();
 
         if (fillAmount > 0.5f && handGrabComp.HasHold())
         {
             if (!shakeTween.IsActive())
             {
-                shakeTween = handRectTransform.DOShakeAnchorPos(5.0f, 0.01f, 15, 90, false, false).SetSpeedBased();
+                //shakeTween = handRectTransform.DOShakeAnchorPos(5.0f, 0.01f, 15, 90, false, false).SetSpeedBased();
+                shakeTween = transform.DOShakePosition(5.0f, 0.05f, 15, 90, false, false).SetSpeedBased();
             }
         }
         else
@@ -66,13 +64,17 @@ public class HandUI : MonoBehaviour
 
     private void SetImageToClosed()
     {
-        fillhand.sprite = handClosed;
-        hand.sprite = handClosed;
+        spriteRenderer.sprite = handClosed;
     }
 
     private void SetImageToOpen()
     {
-        fillhand.sprite = handOpen;
-        hand.sprite = handOpen;
+        spriteRenderer.sprite = handOpen;
+    }
+
+    private void SetFill()
+    {
+        fillAmount = 1 - (staminaComp.stamina / staminaComp.maxStamina);
+        mat.SetFloat("_FillAmount", fillAmount);
     }
 }
